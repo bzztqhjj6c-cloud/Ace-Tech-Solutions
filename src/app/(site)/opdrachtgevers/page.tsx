@@ -16,7 +16,7 @@ const WAAROM_ACE_FLEX = [
   ["Flexibel inzetbaar", "Als vervanging bij ziekte of verlof, aanvulling op je team, of voor een tijdelijk project."],
   ["ÉÉN vast aanspreekpunt", "Je schakelt met dezelfde persoon, geen wisselend accountteam."],
   ["Matching op vakgebied", "We luisteren eerst naar wat er speelt en matchen op basis daarvan. Dat scheelt inwerktijd en misverstanden."],
-  ["Zelfstandige professionals", "Onze technici zijn gewend zelfstandig te werken, zonder dat je ze aan de hand hoeft te nemen."],
+  ["Zelfstandige professionals", "Ervaren vakmensen die snel hun weg vinden in jouw installatie. Na een korte inwerkperiode werken ze zelfstandig."],
 ];
 
 const VRAGEN_OPDRACHTGEVERS: VraagAntwoord[] = [
@@ -29,6 +29,11 @@ const VRAGEN_OPDRACHTGEVERS: VraagAntwoord[] = [
     vraag: "Hoe zorgen jullie voor een goede match?",
     antwoord:
       "We beginnen altijd met een gesprek, op afspraak. Daarin nemen we de tijd om te begrijpen wat er bij jou speelt: om welke installaties het gaat, in welke dienst er gewerkt wordt en wat voor iemand er in je team past. Kay Vente, je vaste aanspreekpunt, heeft jarenlange ervaring in deze branche en weet welke vragen ertoe doen en wat er op de vloer echt nodig is. Pas daarna zoeken we in ons netwerk naar de technicus die past. Zo voorkom je verrassingen en scheelt het inwerktijd en misverstanden.",
+  },
+  {
+    vraag: "Hoe snel kan er een monteur starten?",
+    antwoord:
+      "Dat hangt af van wat er nodig is, en daar willen we eerlijk over zijn. Na een kort gesprek over de opdracht zoeken we in ons netwerk naar technici die aan de eisen voldoen, en kijken we wie op korte termijn beschikbaar is. Je hoort zo snel mogelijk wie er past en wanneer diegene kan starten. Is er niemand die echt past, dan zeggen we dat ook.",
   },
   {
     vraag: "Met wie heb ik contact?",

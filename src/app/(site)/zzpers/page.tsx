@@ -49,6 +49,11 @@ const VRAGEN_ZZP: VraagAntwoord[] = [
       "Storingsmonteurs en onderhoudsmonteurs (elektrotechnisch, mechanisch en allround), engineers, hoofden technische dienst en werkvoorbereiders, voor opdrachten in de procesindustrie en aanverwante sectoren in West-Nederland.",
   },
   {
+    vraag: "Moet ik ingeschreven staan bij de KvK?",
+    antwoord:
+      "Ja. Je werkt als zelfstandige, dus je moet ingeschreven staan bij de Kamer van Koophandel. Ben je net gestart of twijfel je nog? Neem gerust contact op, dan denken we met je mee.",
+  },
+  {
     vraag: "Hoe snel hoor ik iets?",
     antwoord:
       "Meestal dezelfde dag nog. Past het niet, dan zeggen we dat ook gewoon. Geen weken wachten op een antwoord dat niet komt.",
