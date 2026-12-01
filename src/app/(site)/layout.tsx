@@ -7,6 +7,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CookieConsent } from "@/components/CookieConsent";
 import { UnderConstruction } from "@/components/UnderConstruction";
 import { getSiteSettings } from "@/lib/settings";
+import { getArtikelen } from "@/lib/artikelen";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const montserrat = Montserrat({
@@ -38,7 +39,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const settings = await getSiteSettings();
+  const [settings, artikelen] = await Promise.all([getSiteSettings(), getArtikelen()]);
   const underConstruction = process.env.UNDER_CONSTRUCTION === "true";
 
   if (underConstruction) {
@@ -68,7 +69,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <Header settings={settings} />
         <main className="flex-1">{children}</main>
-        <Footer settings={settings} />
+        <Footer settings={settings} heeftKennis={artikelen.length > 0} />
         <WhatsAppButton />
         <CookieConsent />
       </body>
