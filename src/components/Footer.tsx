@@ -5,7 +5,7 @@ import { LINKEDIN_URL } from "@/lib/seo";
 import { SECTOREN } from "@/lib/types";
 import type { SiteSettings } from "@/lib/types";
 
-export function Footer({ settings }: { settings: SiteSettings }) {
+export function Footer({ settings, heeftKennis = false }: { settings: SiteSettings; heeftKennis?: boolean }) {
   return (
     <footer className="border-t-2 border-accent bg-panel text-foreground">
       <Container className="grid gap-10 py-12 md:grid-cols-3">
@@ -41,6 +41,13 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 Neem contact op →
               </Link>
             </li>
+            {heeftKennis && (
+              <li>
+                <Link href="/kennis" className="inline-block py-1.5 hover:text-accent">
+                  Kennis en tips →
+                </Link>
+              </li>
+            )}
             <li>
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 hover:text-accent">
                 Volg ons op LinkedIn →
