@@ -1,6 +1,7 @@
 import groq from "groq";
 import type { PortableTextBlock } from "next-sanity";
 import { sanityClient } from "@/lib/sanity/client";
+import { VASTE_ARTIKELEN } from "@/content/artikelen";
 
 export type Artikel = {
   slug: string;
@@ -19,7 +20,7 @@ const slugQuery = groq`*[_type == "artikel" && offline != true && slug.current =
 // Zelfde cache als de vacatures: maximaal een minuut oud.
 const OPTIES = { next: { revalidate: 60, tags: ["artikel"] } };
 
-export async function getArtikelen(): Promise<Artikel[]> {
+async function uitStudio(): Promise<Artikel[]> {
   if (!sanityClient) return [];
   try {
     return await sanityClient.fetch<Artikel[]>(lijstQuery, {}, OPTIES);
@@ -29,14 +30,25 @@ export async function getArtikelen(): Promise<Artikel[]> {
   }
 }
 
+// Artikelen uit de Studio plus de vaste artikelen uit de code. Bij dezelfde slug
+// gaat de Studio voor. Nieuwste eerst.
+export async function getArtikelen(): Promise<Artikel[]> {
+  const studio = await uitStudio();
+  const slugs = new Set(studio.map((a) => a.slug));
+  const vast = VASTE_ARTIKELEN.filter((a) => !slugs.has(a.slug));
+  return [...studio, ...vast].sort((a, b) => Date.parse(b.gepubliceerdOp) - Date.parse(a.gepubliceerdOp));
+}
+
 export async function getArtikel(slug: string): Promise<Artikel | null> {
-  if (!sanityClient) return null;
-  try {
-    return await sanityClient.fetch<Artikel | null>(slugQuery, { slug }, OPTIES);
-  } catch (error) {
-    console.error("Artikel ophalen uit Sanity mislukt:", error);
-    return null;
+  if (sanityClient) {
+    try {
+      const artikel = await sanityClient.fetch<Artikel | null>(slugQuery, { slug }, OPTIES);
+      if (artikel) return artikel;
+    } catch (error) {
+      console.error("Artikel ophalen uit Sanity mislukt:", error);
+    }
   }
+  return VASTE_ARTIKELEN.find((a) => a.slug === slug) ?? null;
 }
 
 export const DOELGROEP_LABEL: Record<NonNullable<Artikel["doelgroep"]>, string> = {
