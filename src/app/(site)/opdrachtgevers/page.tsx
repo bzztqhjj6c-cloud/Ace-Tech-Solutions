@@ -130,13 +130,16 @@ export default function OpdrachtgeversPage() {
         <Container className="max-w-3xl">
           <p className="eyebrow text-accent tracking-[0.2em]">[ Voor opdrachtgevers ]</p>
           <div className="mt-6 space-y-6 text-lg leading-relaxed opacity-90">
-            <p>
+            <ScrollReveal>
+              <p>
               Een storing wacht niet op een geschikt moment. Een monteur die uitvalt, een
               vacature die al maanden openstaat, een ploegendienst die op omvallen staat: in de
               procesindustrie voel je dat direct op de vloer. Ace Flex Solutions zorgt dat dat
               niet gebeurt.
-            </p>
-            <p>
+              </p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <p>
               We plaatsen ervaren technici bij bedrijven in de voedingsmiddelenindustrie,
               kunststofindustrie, glasindustrie, verpakkingsindustrie, kartonindustrie, energiesector,
               steenindustrie en procesindustrie in West-Nederland. Niet als
@@ -145,23 +148,30 @@ export default function OpdrachtgeversPage() {
               kennis in huis te halen. Ook technische projecten pakken we op, van modificaties
               tot onderhoudsstops, met vakmensen die het project zelfstandig van begin tot eind
               kunnen dragen.
-            </p>
-            <p>
+              </p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <p>
               Het gaat niet alleen om het vullen van een rooster, maar om continuïteit: fabrieken
               die blijven draaien en technische diensten die naar een hoger niveau worden getild.
               Daarvoor lever je geen willekeurige monteur, maar iemand die de branche kent, snel
               schakelt en zich zelfstandig staande houdt op de vloer.
-            </p>
-            <p>
+              </p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <p>
               Ons netwerk bestaat uit vakmensen met jarenlange ervaring in de procesindustrie,
               opgebouwd via een netwerk van technici en opdrachtgevers dat we jarenlang hebben
               ontwikkeld in deze branche.
-            </p>
-            <p>
+              </p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <p>
               Heb je een gat in je technische dienst, een storing die niet kan wachten, een
               project dat aandacht nodig heeft, of wil je structureel meer flexibiliteit in je
               team? Neem contact op, we denken graag mee over wat jouw fabriek nodig heeft.
-            </p>
+              </p>
+            </ScrollReveal>
           </div>
         </Container>
       </div>
@@ -175,7 +185,8 @@ export default function OpdrachtgeversPage() {
             {ZO_WERKT_HET.map(([titel, tekst], i) => {
               const laatste = i === ZO_WERKT_HET.length - 1;
               return (
-                <li key={titel} className="relative pl-16 md:pl-0">
+                <li key={titel}>
+                  <ScrollReveal className="relative h-full pl-16 md:pl-0" vertraging={100 + i * 120}>
                   {!laatste && (
                     <>
                       <span aria-hidden="true" className="absolute left-[21px] top-12 -bottom-10 w-0.5 bg-accent/40 md:hidden" />
@@ -191,6 +202,7 @@ export default function OpdrachtgeversPage() {
                   </span>
                   <h3 className="font-display text-lg uppercase leading-tight tracking-wide md:mt-6">{titel}</h3>
                   <p className="mt-2 text-sm leading-relaxed opacity-75">{tekst}</p>
+                  </ScrollReveal>
                 </li>
               );
             })}
@@ -205,13 +217,13 @@ export default function OpdrachtgeversPage() {
           <p className="mt-4 text-lg leading-relaxed opacity-90">
             Vul in wat je weet. De rest bespreken we aan de telefoon.
           </p>
-          <div className="mt-8">
+          <ScrollReveal className="mt-8">
             <AanvraagForm />
-          </div>
+          </ScrollReveal>
         </Container>
       </div>
 
-      <Veelgesteld titel="Vragen van opdrachtgevers" items={VRAGEN_OPDRACHTGEVERS} />
+      <Veelgesteld titel="Vragen van opdrachtgevers" items={VRAGEN_OPDRACHTGEVERS} animeren />
 
     </>
   );
