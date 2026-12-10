@@ -1,6 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
+import { BRON_FOUT, bronRegels, leesBron } from "@/lib/bron";
 import { CONTACT_EMAIL, FORM_RECIPIENT_EMAIL } from "@/lib/contact";
 import {
   APPLICATION_CONFIRMATION_SUBJECT,
@@ -65,6 +66,8 @@ export async function submitSollicitatie(
   if (toevoeging.length > 10 || straat.length > 120 || plaats.length > 80) {
     return { status: "error", message: "Een of meer adresvelden zijn te lang." };
   }
+  const bron = leesBron(formData);
+  if (!bron) return { status: "error", message: BRON_FOUT };
   const adres = formatAdres({ straat, huisnummer, toevoeging, postcode, plaats });
   const telefoonDigits = telefoon.replace(/\D/g, "");
   if (!/^\+?[\d\s().-]+$/.test(telefoon) || telefoonDigits.length < 8 || telefoonDigits.length > 15) {
@@ -125,6 +128,7 @@ export async function submitSollicitatie(
         "",
         "Toelichting:",
         toelichting || "(geen toelichting)",
+        ...bronRegels(bron),
       ].join("\n"),
       attachments: bijlage ? [bijlage] : undefined,
     });

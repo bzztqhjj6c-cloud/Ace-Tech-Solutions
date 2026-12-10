@@ -13,6 +13,9 @@ export const vacaturesQuery = groq`*[_type == "vacature" && offline != true] | o
   beschrijving,
   status,
   concreteOpdracht,
+  uurtarief,
+  plaats,
+  reagerenTot,
   "geplaatst": coalesce(geplaatstOp, _createdAt)
 }`;
 
@@ -29,6 +32,9 @@ export const vacatureBySlugQuery = groq`*[_type == "vacature" && offline != true
   beschrijving,
   status,
   concreteOpdracht,
+  uurtarief,
+  plaats,
+  reagerenTot,
   "geplaatst": coalesce(geplaatstOp, _createdAt)
 }`;
 

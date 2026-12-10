@@ -41,17 +41,71 @@ export async function generateMetadata({
   });
 }
 
-// JobPosting-schema met alleen gegevens die op de pagina staan. Niet opgenomen
-// (want niet op de pagina): validThrough en baseSalary (er staat geen tarief).
+function escapeHtml(tekst: string): string {
+  return tekst.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// Volledige vacaturetekst als HTML, met dezelfde alinea's als op de pagina.
+function beschrijvingHtml(beschrijving: string): string {
+  return beschrijving
+    .split(/\n\s*\n/)
+    .map((alinea) => alinea.trim())
+    .filter(Boolean)
+    .map((alinea) => `<p>${escapeHtml(alinea).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
+
+// Vandaag in Nederlandse tijd, als "JJJJ-MM-DD".
+function vandaag(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam" }).format(new Date());
+}
+
+// Google Jobs alleen voor een echte, openstaande opdracht (vinkje "Concrete
+// opdracht" in de Studio) waarvan de reactietermijn niet voorbij is.
+function toonInGoogleJobs(vacature: Vacature): boolean {
+  return (
+    vacature.status === "open" &&
+    vacature.concreteOpdracht === true &&
+    (!vacature.reagerenTot || vacature.reagerenTot >= vandaag())
+  );
+}
+
+function formatTarief(bedrag: number): string {
+  return new Intl.NumberFormat("nl-NL", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: Number.isInteger(bedrag) ? 0 : 2,
+  }).format(bedrag);
+}
+
+// JobPosting-schema met alleen gegevens die ook op de pagina staan: titel, tekst,
+// "Geplaatst op", plaats en regio, en (als ingevuld) tarief en "Reageren kan tot".
 function jobPostingSchema(vacature: Vacature) {
+  const plaatsMetRegio = vacature.plaats
+    ? [
+        {
+          "@type": "Place",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: vacature.plaats,
+            ...(vacature.regios.length === 1 ? { addressRegion: vacature.regios[0] } : {}),
+            addressCountry: "NL",
+          },
+        },
+      ]
+    : vacature.regios.map((regio) => ({
+        "@type": "Place",
+        address: { "@type": "PostalAddress", addressRegion: regio, addressCountry: "NL" },
+      }));
+
   return {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: vacature.titel,
-    ...(vacature.beschrijving ? { description: vacature.beschrijving } : {}),
+    ...(vacature.beschrijving ? { description: beschrijvingHtml(vacature.beschrijving) } : {}),
     url: `${SITE_URL}/opdrachten/${vacature.slug}`,
-    // "Geplaatst op" staat op de pagina (datum uit Sanity).
     ...(vacature.geplaatst ? { datePosted: vacature.geplaatst } : {}),
+    ...(vacature.reagerenTot ? { validThrough: `${vacature.reagerenTot}T23:59:59` } : {}),
     employmentType: "CONTRACTOR",
     industry: brancheTekst(vacature),
     hiringOrganization: {
@@ -60,11 +114,16 @@ function jobPostingSchema(vacature: Vacature) {
       sameAs: SITE_URL,
       logo: LOGO_URL,
     },
-    // Regio('s) en land staan op de pagina: "<functiegroep> in <regio's>, Nederland".
-    jobLocation: vacature.regios.map((regio) => ({
-      "@type": "Place",
-      address: { "@type": "PostalAddress", addressRegion: regio, addressCountry: "NL" },
-    })),
+    jobLocation: plaatsMetRegio,
+    ...(typeof vacature.uurtarief === "number"
+      ? {
+          baseSalary: {
+            "@type": "MonetaryAmount",
+            currency: "EUR",
+            value: { "@type": "QuantitativeValue", value: vacature.uurtarief, unitText: "HOUR" },
+          },
+        }
+      : {}),
     // Er staat een sollicitatieformulier op de pagina zelf.
     directApply: true,
   };
@@ -91,15 +150,14 @@ export default async function VacatureDetailPage({
   if (!vacature) notFound();
 
     const brancheLabel = brancheTekst(vacature);
+  // Tarief, plaats en einddatum alleen bij een concrete opdracht (velden voor Google Jobs).
+  const concreet = vacature.concreteOpdracht === true;
 
   return (
     <Container className="py-16 md:py-24">
-      {/* Google Jobs alleen voor echte, openstaande opdrachten (vinkje "Concrete
-          opdracht" in de Studio). Wervingsvacatures en vervulde vacatures niet:
-          Google Jobs staat alleen echte vacatures toe. */}
-      {vacature.status === "open" && vacature.concreteOpdracht === true && (
-        <JsonLd data={jobPostingSchema(vacature)} />
-      )}
+      {/* Wervingsvacatures en vervulde vacatures niet: Google Jobs staat alleen
+          echte vacatures toe. */}
+      {toonInGoogleJobs(vacature) && <JsonLd data={jobPostingSchema(vacature)} />}
 
       <Link href="/opdrachten" className="eyebrow hover:text-accent">
         ← Alle opdrachten
@@ -114,9 +172,19 @@ export default async function VacatureDetailPage({
         </h1>
           <p className="eyebrow mt-4 opacity-70">({brancheLabel})</p>
           <p className="eyebrow mt-4 opacity-70">
-            {vacature.functiegroep} in {regioTekst(vacature)}
+            {vacature.functiegroep} in {concreet && vacature.plaats ? `${vacature.plaats}, ` : ""}
+            {regioTekst(vacature)}
             {heelNederland(vacature) ? "" : ", Nederland"}
         </p>
+        {concreet && typeof vacature.uurtarief === "number" && (
+          <p className="eyebrow mt-4 opacity-70">Tarief: {formatTarief(vacature.uurtarief)} per uur</p>
+        )}
+        {concreet && vacature.reagerenTot && (
+          <p className="eyebrow mt-4 opacity-70">
+            Reageren kan tot{" "}
+            <time dateTime={vacature.reagerenTot}>{formatDatum(`${vacature.reagerenTot}T12:00:00Z`)}</time>
+          </p>
+        )}
         {vacature.geplaatst && (
           <p className="eyebrow mt-4 opacity-70">
             Geplaatst op{" "}
