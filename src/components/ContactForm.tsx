@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { BronVelden } from "@/components/BronVelden";
 import { submitContactForm, type ContactFormState } from "@/app/(site)/contact/actions";
 import { PREMIUM_TILE_STYLE, PREMIUM_CTA_STYLE } from "@/lib/premiumStyle";
 
@@ -83,6 +84,12 @@ export function ContactForm() {
           className="mt-1 w-full border border-line/60 bg-panel px-4 py-3 text-foreground focus:border-accent focus:outline-none"
         />
       </div>
+
+      <BronVelden
+        id="contact-bron"
+        labelClassName="eyebrow block opacity-70"
+        inputClassName="mt-1 w-full border border-line/60 bg-panel px-4 py-3 text-foreground focus:border-accent focus:outline-none"
+      />
 
       {state.status === "error" && (
         <p role="alert" className="eyebrow text-accent">{state.message}</p>

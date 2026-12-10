@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CookieConsent } from "@/components/CookieConsent";
+import { UtmOpslag } from "@/components/UtmOpslag";
 import { UnderConstruction } from "@/components/UnderConstruction";
 import { getSiteSettings } from "@/lib/settings";
 import { getArtikelen } from "@/lib/artikelen";
@@ -72,6 +73,7 @@ export default async function RootLayout({
         <Footer settings={settings} heeftKennis={artikelen.length > 0} />
         <WhatsAppButton />
         <CookieConsent />
+        <UtmOpslag />
       </body>
     </html>
   );

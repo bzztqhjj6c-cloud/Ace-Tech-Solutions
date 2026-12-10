@@ -1,6 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
+import { BRON_FOUT, bronRegels, leesBron } from "@/lib/bron";
 import { CONTACT_EMAIL, FORM_RECIPIENT_EMAIL } from "@/lib/contact";
 import {
   CONFIRMATION_SUBJECT,
@@ -30,6 +31,8 @@ export async function submitContactForm(
   if (!voornaam || !achternaam || !email || !telefoon || !bericht) {
     return { status: "error", message: "Vul alle velden in." };
   }
+  const bron = leesBron(formData);
+  if (!bron) return { status: "error", message: BRON_FOUT };
   const telefoonDigits = telefoon.replace(/\D/g, "");
   if (
     voornaam.length > 60 ||
@@ -67,7 +70,7 @@ export async function submitContactForm(
       // (bijv. hotmail.com) laat de spamfilter van de mailhost deze mail als spam markeren
       // (SPOOF_REPLYTO). Het adres staat daarom bovenaan in de tekst.
       subject: `Websitebericht van ${naam}`,
-      text: `Reageren? Mail naar ${email} of bel ${telefoon}.\n\nVoornaam: ${voornaam}\nAchternaam: ${achternaam}\nE-mail: ${email}\nTelefoon: ${telefoon}\n\nBericht:\n${bericht}`,
+      text: `Reageren? Mail naar ${email} of bel ${telefoon}.\n\nVoornaam: ${voornaam}\nAchternaam: ${achternaam}\nE-mail: ${email}\nTelefoon: ${telefoon}\n\nBericht:\n${bericht}\n${bronRegels(bron).join("\n")}`,
     });
 
     if (error) {

@@ -2,15 +2,32 @@ import { Container } from "@/components/Container";
 import { Veelgesteld, type VraagAntwoord } from "@/components/Veelgesteld";
 import { pageMetadata } from "@/lib/seo";
 import { PhotoHero } from "@/components/PhotoHero";
-import { PREMIUM_TILE_STYLE } from "@/lib/premiumStyle";
-import { getSiteSettings } from "@/lib/settings";
+import { PREMIUM_CTA_STYLE, PREMIUM_TILE_STYLE } from "@/lib/premiumStyle";
 import { ScrollReveal } from "@/components/ScrollReveal";
-
-const WHATSAPP_NUMMER = "31615151606";
+import { AanvraagForm } from "@/components/AanvraagForm";
 
 // TODO: vervangen door een foto van Ace Flex Solutions zelf zodra beschikbaar.
 // Rechtenvrij (Unsplash-licentie).
 const HERO_IMAGE = "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=2400&q=80&fm=jpg&fit=crop";
+
+const TELEFOON_LINK = "tel:+31615151606";
+const TELEFOON_WEERGAVE = "06 15 15 16 06";
+
+const ZO_WERKT_HET = [
+  ["Je vraagt aan.", "Vul het formulier in of bel ons."],
+  [
+    "We bellen je zo snel mogelijk terug.",
+    "We bespreken het werk, de installaties, de ploegendienst en de startdatum.",
+  ],
+  [
+    "Je weet snel waar je aan toe bent.",
+    "We vertellen je eerlijk of we iemand hebben die past en wanneer je een profiel krijgt. Hebben we niemand die past, dan zeggen we dat ook.",
+  ],
+  [
+    "Je hebt één vast aanspreekpunt.",
+    "Ook tijdens en na de inzet houden we contact met jou en met de monteur.",
+  ],
+];
 
 const WAAROM_ACE_FLEX = [
   ["Flexibel inzetbaar", "Als vervanging bij ziekte of verlof, aanvulling op je team, of voor een tijdelijk project."],
@@ -33,7 +50,7 @@ const VRAGEN_OPDRACHTGEVERS: VraagAntwoord[] = [
   {
     vraag: "Hoe snel kan er een monteur starten?",
     antwoord:
-      "Dat hangt af van wat er nodig is, en daar willen we eerlijk over zijn. Na een kort gesprek over de opdracht zoeken we in ons netwerk naar technici die aan de eisen voldoen, en kijken we wie op korte termijn beschikbaar is. Je hoort zo snel mogelijk wie er past en wanneer diegene kan starten. Is er niemand die echt past, dan zeggen we dat ook.",
+      "Dat hangt af van de opdracht en wie er beschikbaar is. We bellen je zo snel mogelijk terug na je aanvraag en vertellen je dan eerlijk wanneer iemand kan starten.",
   },
   {
     vraag: "Met wie heb ik contact?",
@@ -59,9 +76,7 @@ export const metadata = pageMetadata({
   path: "/opdrachtgevers",
 });
 
-export default async function OpdrachtgeversPage() {
-  const settings = await getSiteSettings();
-
+export default function OpdrachtgeversPage() {
   return (
     <>
       <PhotoHero
@@ -77,6 +92,21 @@ export default async function OpdrachtgeversPage() {
           Storing, onderhoud of een structureel tekort aan technisch personeel. Wij zorgen dat
           er een monteur staat die past. Daar draait het om.
         </p>
+        <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+          <a
+            href="#aanvragen"
+            className="hero-drop-in w-full px-8 py-4 text-center font-mono text-sm font-bold uppercase tracking-[0.1em] text-[#0B2038] transition-opacity hover:opacity-90 sm:w-auto md:text-base"
+            style={PREMIUM_CTA_STYLE}
+          >
+            Monteur aanvragen
+          </a>
+          <a
+            href={TELEFOON_LINK}
+            className="hero-drop-in w-full border-2 border-accent bg-background/40 px-8 py-[14px] text-center font-mono text-sm font-bold uppercase tracking-[0.1em] text-white backdrop-blur-sm transition-colors hover:bg-accent/15 sm:w-auto md:text-base"
+          >
+            Haast? Bel direct: <span className="whitespace-nowrap">{TELEFOON_WEERGAVE}</span>
+          </a>
+        </div>
       </PhotoHero>
 
       <div className="border-b-2 border-line bg-panel py-16 md:py-24">
@@ -100,13 +130,16 @@ export default async function OpdrachtgeversPage() {
         <Container className="max-w-3xl">
           <p className="eyebrow text-accent tracking-[0.2em]">[ Voor opdrachtgevers ]</p>
           <div className="mt-6 space-y-6 text-lg leading-relaxed opacity-90">
-            <p>
+            <ScrollReveal>
+              <p>
               Een storing wacht niet op een geschikt moment. Een monteur die uitvalt, een
               vacature die al maanden openstaat, een ploegendienst die op omvallen staat: in de
               procesindustrie voel je dat direct op de vloer. Ace Flex Solutions zorgt dat dat
               niet gebeurt.
-            </p>
-            <p>
+              </p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <p>
               We plaatsen ervaren technici bij bedrijven in de voedingsmiddelenindustrie,
               kunststofindustrie, glasindustrie, verpakkingsindustrie, kartonindustrie, energiesector,
               steenindustrie en procesindustrie in West-Nederland. Niet als
@@ -115,83 +148,83 @@ export default async function OpdrachtgeversPage() {
               kennis in huis te halen. Ook technische projecten pakken we op, van modificaties
               tot onderhoudsstops, met vakmensen die het project zelfstandig van begin tot eind
               kunnen dragen.
-            </p>
-            <p>
+              </p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <p>
               Het gaat niet alleen om het vullen van een rooster, maar om continuïteit: fabrieken
               die blijven draaien en technische diensten die naar een hoger niveau worden getild.
               Daarvoor lever je geen willekeurige monteur, maar iemand die de branche kent, snel
               schakelt en zich zelfstandig staande houdt op de vloer.
-            </p>
-            <p>
+              </p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <p>
               Ons netwerk bestaat uit vakmensen met jarenlange ervaring in de procesindustrie,
               opgebouwd via een netwerk van technici en opdrachtgevers dat we jarenlang hebben
               ontwikkeld in deze branche.
-            </p>
-            <p>
+              </p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <p>
               Heb je een gat in je technische dienst, een storing die niet kan wachten, een
               project dat aandacht nodig heeft, of wil je structureel meer flexibiliteit in je
               team? Neem contact op, we denken graag mee over wat jouw fabriek nodig heeft.
-            </p>
-          </div>
-        </Container>
-      </div>
-
-      <Veelgesteld titel="Vragen van opdrachtgevers" items={VRAGEN_OPDRACHTGEVERS} />
-
-      <div className="bg-panel py-16 md:py-24">
-        <Container>
-          <div className="grid gap-12 md:grid-cols-2">
-            <div>
-              <h2 className="font-display text-3xl uppercase leading-tight tracking-wide">
-                Samenwerken met Ace Flex Solutions?
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed opacity-90">
-                Of je nu snel een zzp&apos;er nodig hebt of wilt sparren over een technisch
-                vraagstuk, wij helpen je graag verder. Bij Ace Flex Solutions denken we mee, schakelen we
-                snel en leveren we vakmensen van topniveau. Daar draait het om. Wat kunnen wij
-                voor jou betekenen?
               </p>
-            </div>
-
-            <ScrollReveal className="h-full">
-              <div className="h-full border border-accent/30 p-6" style={PREMIUM_TILE_STYLE}>
-              <p className="eyebrow text-accent tracking-[0.2em]">[ Contact ]</p>
-              <dl className="mt-4 space-y-4 text-sm">
-                <div>
-                  <dt className="eyebrow opacity-60">Mail</dt>
-                  <dd className="mt-1">
-                    <a href={`mailto:${settings.contact.email}`} className="hover:text-accent">
-                      {settings.contact.email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="eyebrow opacity-60">Telefoon</dt>
-                  <dd className="mt-1">
-                    <a href="tel:+31615151606" className="hover:text-accent">
-                      {settings.contact.telefoon}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="eyebrow opacity-60">WhatsApp</dt>
-                  <dd className="mt-1">
-                    <a
-                      href={`https://wa.me/${WHATSAPP_NUMMER}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-accent"
-                    >
-                      Stuur een bericht →
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-              </div>
             </ScrollReveal>
           </div>
         </Container>
       </div>
+
+      <div className="border-b-2 border-line bg-panel py-16 md:py-24">
+        <Container>
+          <h2 className="eyebrow text-accent tracking-[0.2em]">[ Zo werkt het ]</h2>
+          {/* Tijdlijn: op mobiel verticaal, vanaf md horizontaal. De lijn loopt van
+              nummer naar nummer en stopt bij de laatste stap. */}
+          <ol className="mt-10 grid gap-10 md:grid-cols-4 md:gap-8">
+            {ZO_WERKT_HET.map(([titel, tekst], i) => {
+              const laatste = i === ZO_WERKT_HET.length - 1;
+              return (
+                <li key={titel}>
+                  <ScrollReveal className="relative h-full pl-16 md:pl-0" vertraging={100 + i * 120}>
+                  {!laatste && (
+                    <>
+                      <span aria-hidden="true" className="absolute left-[21px] top-12 -bottom-10 w-0.5 bg-accent/40 md:hidden" />
+                      <span aria-hidden="true" className="absolute left-14 -right-8 top-[21px] hidden h-0.5 bg-accent/40 md:block" />
+                    </>
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className="font-display absolute left-0 top-0 flex h-11 w-11 items-center justify-center text-lg text-[#0B2038] md:static"
+                    style={PREMIUM_CTA_STYLE}
+                  >
+                    {i + 1}
+                  </span>
+                  <h3 className="font-display text-lg uppercase leading-tight tracking-wide md:mt-6">{titel}</h3>
+                  <p className="mt-2 text-sm leading-relaxed opacity-75">{tekst}</p>
+                  </ScrollReveal>
+                </li>
+              );
+            })}
+          </ol>
+        </Container>
+      </div>
+
+      <div id="aanvragen" className="scroll-mt-20 border-b-2 border-line py-16 md:py-24">
+        <Container className="max-w-3xl">
+          <p className="eyebrow text-accent tracking-[0.2em]">[ Monteur aanvragen ]</p>
+          <h2 className="font-display mt-2 text-3xl uppercase leading-tight tracking-wide">Monteur aanvragen</h2>
+          <p className="mt-4 text-lg leading-relaxed opacity-90">
+            Vul in wat je weet. De rest bespreken we aan de telefoon.
+          </p>
+          <ScrollReveal className="mt-8">
+            <AanvraagForm />
+          </ScrollReveal>
+        </Container>
+      </div>
+
+      <Veelgesteld titel="Vragen van opdrachtgevers" items={VRAGEN_OPDRACHTGEVERS} animeren />
+
     </>
   );
 }

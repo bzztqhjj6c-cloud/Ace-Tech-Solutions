@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { AdresVelden } from "@/components/AdresVelden";
+import { BronVelden } from "@/components/BronVelden";
 import { submitSollicitatie, type SollicitatieState } from "@/app/(site)/opdrachten/[slug]/actions";
 import { CV_ACCEPT, CV_EXTENSIES, MAX_CV_BYTES } from "@/lib/sollicitatie";
 import { PREMIUM_CTA_STYLE, PREMIUM_TILE_STYLE } from "@/lib/premiumStyle";
@@ -166,6 +167,8 @@ export function Sollicitatie({ slug, titel }: { slug: string; titel: string }) {
             />
             {cvFout && <p role="alert" className="eyebrow mt-2 text-accent">{cvFout}</p>}
           </div>
+
+          <BronVelden id="sollicitatie-bron" labelClassName="eyebrow block opacity-70" inputClassName={inputClass} />
 
           {state.status === "error" && (
             <p role="alert" className="eyebrow text-accent">{state.message}</p>

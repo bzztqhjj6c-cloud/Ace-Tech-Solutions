@@ -26,6 +26,31 @@ export const vacature = defineType({
       type: "boolean",
       initialValue: false,
     }),
+    // Gegevens voor Google Jobs. Alleen zichtbaar bij een concrete opdracht, en ze
+    // staan ook op de vacaturepagina (Google eist dat de gegevens op de pagina staan).
+    defineField({
+      name: "uurtarief",
+      title: "Uurtarief in euro (Google Jobs)",
+      description: "Bijvoorbeeld 55. Staat op de vacaturepagina als \"Tarief: € 55 per uur\". Leeg laten = geen tarief tonen.",
+      type: "number",
+      hidden: ({ document }) => document?.concreteOpdracht !== true,
+      validation: (rule) => rule.min(0).max(500),
+    }),
+    defineField({
+      name: "plaats",
+      title: "Plaats (Google Jobs)",
+      description: "Bijvoorbeeld Rotterdam. Staat op de vacaturepagina. Leeg laten als de plaats de opdrachtgever verraadt.",
+      type: "string",
+      hidden: ({ document }) => document?.concreteOpdracht !== true,
+    }),
+    defineField({
+      name: "reagerenTot",
+      title: "Reageren kan tot (Google Jobs)",
+      description: "Na deze datum biedt de site de vacature niet meer aan Google Jobs aan. Staat op de vacaturepagina.",
+      type: "date",
+      options: { dateFormat: "D MMMM YYYY" },
+      hidden: ({ document }) => document?.concreteOpdracht !== true,
+    }),
     defineField({
       name: "geplaatstOp",
       title: "Geplaatst op",

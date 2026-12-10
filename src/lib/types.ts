@@ -67,6 +67,11 @@ export interface Vacature {
   geplaatst?: string;
   // Echte, openstaande opdracht: alleen dan JobPosting-gegevens voor Google Jobs.
   concreteOpdracht?: boolean;
+  // Alleen bij een concrete opdracht, voor Google Jobs (en zichtbaar op de pagina).
+  uurtarief?: number;
+  plaats?: string;
+  // Datum "JJJJ-MM-DD": laatste dag waarop reageren kan.
+  reagerenTot?: string;
 }
 
 export interface SiteSettings {
