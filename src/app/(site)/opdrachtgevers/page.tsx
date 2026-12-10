@@ -95,14 +95,14 @@ export default function OpdrachtgeversPage() {
         <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
           <a
             href="#aanvragen"
-            className="w-full px-8 py-4 text-center font-mono text-sm font-bold uppercase tracking-[0.1em] text-[#0B2038] transition-opacity hover:opacity-90 sm:w-auto md:text-base"
+            className="hero-drop-in w-full px-8 py-4 text-center font-mono text-sm font-bold uppercase tracking-[0.1em] text-[#0B2038] transition-opacity hover:opacity-90 sm:w-auto md:text-base"
             style={PREMIUM_CTA_STYLE}
           >
             Monteur aanvragen
           </a>
           <a
             href={TELEFOON_LINK}
-            className="w-full border-2 border-accent bg-background/40 px-8 py-[14px] text-center font-mono text-sm font-bold uppercase tracking-[0.1em] text-white backdrop-blur-sm transition-colors hover:bg-accent/15 sm:w-auto md:text-base"
+            className="hero-drop-in w-full border-2 border-accent bg-background/40 px-8 py-[14px] text-center font-mono text-sm font-bold uppercase tracking-[0.1em] text-white backdrop-blur-sm transition-colors hover:bg-accent/15 sm:w-auto md:text-base"
           >
             Haast? Bel direct: <span className="whitespace-nowrap">{TELEFOON_WEERGAVE}</span>
           </a>
